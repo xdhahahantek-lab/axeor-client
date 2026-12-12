@@ -1,0 +1,42 @@
+plugins {
+	id 'fabric-loom' version '1.9-SNAPSHOT'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+repositories {
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+	// NanoVG (HUD). Minecraft ma w srodku LWJGL, ale bez modulu nanovg, wiec dolaczamy go do jara.
+	// Wersja musi byc zgodna z LWJGL z Minecrafta 1.21.4 (3.3.3).
+	implementation("org.lwjgl:lwjgl-nanovg:${project.lwjgl_version}") { transitive = false }
+	include("org.lwjgl:lwjgl-nanovg:${project.lwjgl_version}") { transitive = false }
+	include("org.lwjgl:lwjgl-nanovg:${project.lwjgl_version}:natives-windows") { transitive = false }
+}
+
+processResources {
+	inputs.property "version", project.version
+	filesMatching("fabric.mod.json") {
+		expand "version": inputs.properties.version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 21
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+}

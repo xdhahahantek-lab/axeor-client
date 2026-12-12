@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "simplecheat",
+  "version": "${version}",
+  "name": "Axeor Client",
+  "description": "Axeor Client: menu (Prawy Shift), HUD, KillAura, Fly, Speed, Step, AutoTool, ESP, X-Ray i inne.",
+  "authors": ["Ty"],
+  "license": "MIT",
+  "icon": "assets/simplecheat/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["pl.simplecheat.SimpleCheatClient"]
+  },
+  "mixins": [
+    {
+      "config": "simplecheat.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

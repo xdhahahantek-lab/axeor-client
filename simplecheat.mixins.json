@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "package": "pl.simplecheat.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "BlockMixin",
+    "LivingEntityMixin"
+  ]
+}
